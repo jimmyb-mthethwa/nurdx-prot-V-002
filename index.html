@@ -1,0 +1,305 @@
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <meta name="description" content="NURDX private administration dashboard">
+    <title>NURDX HQ | Control Centre</title>
+    <link rel="stylesheet" href="admin.css">
+</head>
+<body>
+
+<div class="app-shell">
+
+    <aside class="sidebar">
+        <a href="#" class="brand">NURDX<span>.</span></a>
+        <p class="sidebar-label">MASTER CONTROL</p>
+
+        <nav class="sidebar-nav">
+            <button class="nav-item active" data-section="overview">
+                <span>◫</span> Overview
+            </button>
+            <button class="nav-item" data-section="products">
+                <span>▣</span> Products
+            </button>
+            <button class="nav-item" data-section="creators">
+                <span>✳</span> Creator applications
+                <span class="nav-count" id="applicationCount">2</span>
+            </button>
+            <button class="nav-item" data-section="sellers">
+                <span>♙</span> Sellers
+            </button>
+            <button class="nav-item" data-section="orders">
+                <span>▤</span> Orders
+            </button>
+        </nav>
+
+        <div class="sidebar-bottom">
+            <div class="admin-profile">
+                <div class="avatar">HQ</div>
+                <div>
+                    <strong>Platform Owner</strong>
+                    <small>Master administrator</small>
+                </div>
+            </div>
+            <button class="logout-button" id="logoutButton">
+                Sign out
+            </button>
+        </div>
+    </aside>
+
+    <main class="main-content">
+
+        <header class="topbar">
+            <div>
+                <p class="topbar-label">NURDX PLATFORM</p>
+                <h1 id="pageTitle">Overview</h1>
+            </div>
+
+            <div class="topbar-right">
+                <span class="system-status">
+                    <i></i> DEMO MODE
+                </span>
+                <div class="avatar">HQ</div>
+            </div>
+        </header>
+
+        <div class="content-area">
+
+            <!-- OVERVIEW -->
+            <section class="dashboard-section active" id="overview">
+                <div class="welcome-heading">
+                    <div>
+                        <p class="eyebrow">MASTER CONTROL CENTRE</p>
+                        <h2>Welcome to NURDX HQ.</h2>
+                        <p>Monitor and manage your marketplace operations.</p>
+                    </div>
+                    <span class="date-label" id="currentDate"></span>
+                </div>
+
+                <div class="stats-grid">
+                    <article class="stat-card">
+                        <span>Total products</span>
+                        <strong id="totalProducts">6</strong>
+                        <small>Marketplace catalogue</small>
+                    </article>
+
+                    <article class="stat-card">
+                        <span>Creator applications</span>
+                        <strong id="totalApplications">2</strong>
+                        <small>Awaiting review</small>
+                    </article>
+
+                    <article class="stat-card">
+                        <span>Active sellers</span>
+                        <strong id="totalSellers">3</strong>
+                        <small>Registered sellers</small>
+                    </article>
+
+                    <article class="stat-card">
+                        <span>Orders</span>
+                        <strong id="totalOrders">12</strong>
+                        <small>Demo order records</small>
+                    </article>
+                </div>
+
+                <div class="dashboard-columns">
+                    <article class="panel">
+                        <div class="panel-heading">
+                            <h3>Recent creator applications</h3>
+                            <button class="text-button" data-goto="creators">
+                                View all →
+                            </button>
+                        </div>
+                        <div id="recentApplications"></div>
+                    </article>
+
+                    <article class="panel">
+                        <div class="panel-heading">
+                            <h3>Platform controls</h3>
+                        </div>
+
+                        <button class="quick-action" data-goto="products">
+                            <span>＋</span>
+                            <div>
+                                <strong>Add a product</strong>
+                                <small>Create a marketplace listing</small>
+                            </div>
+                        </button>
+
+                        <button class="quick-action" data-goto="creators">
+                            <span>✓</span>
+                            <div>
+                                <strong>Review creators</strong>
+                                <small>Manage creator applications</small>
+                            </div>
+                        </button>
+
+                        <button class="quick-action" data-goto="sellers">
+                            <span>♙</span>
+                            <div>
+                                <strong>Manage sellers</strong>
+                                <small>View seller accounts</small>
+                            </div>
+                        </button>
+                    </article>
+                </div>
+            </section>
+
+            <!-- PRODUCTS -->
+            <section class="dashboard-section" id="products">
+                <div class="section-intro">
+                    <div>
+                        <p class="eyebrow">CATALOGUE MANAGEMENT</p>
+                        <h2>Products</h2>
+                        <p>Manage products displayed on the NURDX marketplace.</p>
+                    </div>
+                    <button class="primary-button" id="showProductForm">
+                        + Add product
+                    </button>
+                </div>
+
+                <form class="panel product-form" id="productForm" hidden>
+                    <h3>Add marketplace product</h3>
+
+                    <div class="form-grid">
+                        <div>
+                            <label for="productName">Product name</label>
+                            <input id="productName" required placeholder="Product name">
+                        </div>
+
+                        <div>
+                            <label for="productBrand">Brand / creator</label>
+                            <input id="productBrand" required placeholder="Brand name">
+                        </div>
+
+                        <div>
+                            <label for="productCategory">Category</label>
+                            <select id="productCategory" required>
+                                <option value="">Select category</option>
+                                <option>Fashion</option>
+                                <option>Footwear</option>
+                                <option>Accessories</option>
+                                <option>Lifestyle</option>
+                            </select>
+                        </div>
+
+                        <div>
+                            <label for="productPrice">Price (ZAR)</label>
+                            <input id="productPrice" type="number" min="1" step="0.01" required>
+                        </div>
+                    </div>
+
+                    <div class="form-actions">
+                        <button type="button" class="secondary-button" id="cancelProduct">
+                            Cancel
+                        </button>
+                        <button type="submit" class="primary-button">
+                            Add product
+                        </button>
+                    </div>
+                </form>
+
+                <article class="panel">
+                    <div class="panel-heading">
+                        <h3>Marketplace catalogue</h3>
+                        <span class="muted" id="productCount">6 products</span>
+                    </div>
+
+                    <div class="table-wrap">
+                        <table>
+                            <thead>
+                                <tr>
+                                    <th>Product</th>
+                                    <th>Brand</th>
+                                    <th>Category</th>
+                                    <th>Price</th>
+                                    <th>Status</th>
+                                    <th>Action</th>
+                                </tr>
+                            </thead>
+                            <tbody id="productTable"></tbody>
+                        </table>
+                    </div>
+                </article>
+            </section>
+
+            <!-- CREATORS -->
+            <section class="dashboard-section" id="creators">
+                <div class="section-intro">
+                    <div>
+                        <p class="eyebrow">CREATOR NETWORK</p>
+                        <h2>Creator applications</h2>
+                        <p>Review applications before granting creator access.</p>
+                    </div>
+                </div>
+
+                <article class="panel">
+                    <div class="panel-heading">
+                        <h3>Applications awaiting review</h3>
+                    </div>
+                    <div id="creatorApplications"></div>
+                </article>
+            </section>
+
+            <!-- SELLERS -->
+            <section class="dashboard-section" id="sellers">
+                <div class="section-intro">
+                    <div>
+                        <p class="eyebrow">SELLING PARTNER NETWORK</p>
+                        <h2>Seller management</h2>
+                        <p>View your marketplace selling partners.</p>
+                    </div>
+                </div>
+
+                <article class="panel">
+                    <div class="table-wrap">
+                        <table>
+                            <thead>
+                                <tr>
+                                    <th>Seller</th>
+                                    <th>Email</th>
+                                    <th>Status</th>
+                                </tr>
+                            </thead>
+                            <tbody id="sellerTable"></tbody>
+                        </table>
+                    </div>
+                </article>
+            </section>
+
+            <!-- ORDERS -->
+            <section class="dashboard-section" id="orders">
+                <div class="section-intro">
+                    <div>
+                        <p class="eyebrow">MARKETPLACE OPERATIONS</p>
+                        <h2>Orders</h2>
+                        <p>Monitor customer order records.</p>
+                    </div>
+                </div>
+
+                <article class="panel">
+                    <div class="table-wrap">
+                        <table>
+                            <thead>
+                                <tr>
+                                    <th>Order</th>
+                                    <th>Customer</th>
+                                    <th>Amount</th>
+                                    <th>Status</th>
+                                </tr>
+                            </thead>
+                            <tbody id="orderTable"></tbody>
+                        </table>
+                    </div>
+                </article>
+            </section>
+
+        </div>
+    </main>
+</div>
+
+<script src="admin.js"></script>
+</body>
+</html>
